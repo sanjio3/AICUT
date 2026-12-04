@@ -1,0 +1,30 @@
+# glitch-cut 局部默认值。每个可调键都有 default；有 min/max 就有 step。
+# affects 只用 lib/qa.py 真实输出的指标名，note 写清副作用。
+tear:
+  default: 0.70
+  min: 0.20
+  max: 1.0
+  step: 0.05
+  affects: [laplacian_var, V]
+  note: "撕裂强度，决定像素块边长(8+22*tear px)；越大块越粗、撕裂感越强，但会明显压低 laplacian_var"
+chroma:
+  default: 8
+  min: 0
+  max: 20
+  step: 2
+  affects: [V, laplacian_var]
+  note: "RGB 水平错位像素数(rh=+chroma, bh=-chroma)；0 关闭色差只留马赛克，过大时红蓝边会盖住画面细节"
+settle:
+  default: 0.28
+  min: 0.10
+  max: 0.60
+  step: 0.02
+  affects: [dup_pct, motion_p50, laplacian_var]
+  note: "故障衰减回干净画面的秒数；越短越像瞬间闪切、但可能抬 dup_pct，越长则每个切点有更多帧处于故障态"
+shake:
+  default: 5
+  min: 0
+  max: 10
+  step: 1
+  affects: [motion_p50, dup_pct]
+  note: "故障期间的画面抖动幅度(px)，随故障一起衰减到0；0关闭震动，超过6会明显但overscan余量也随之加大"
